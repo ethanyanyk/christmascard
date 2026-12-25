@@ -1,0 +1,317 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #8ac2d8;
+  font-family: sans-serif;
+}
+
+.pack {
+  width: 280px;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  background: #e20211;
+  border: 6px solid #ffd166;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(248, 245, 245, 0.5);
+  cursor: pointer;
+  font: 
+}
+.pack {
+  position: relative;
+  overflow: hidden;
+}
+
+/* foil stripes and sparkles */
+.pack::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(rgba(255,255,255,0.35) 1px, transparent 2px)
+      0 0 / 18px 18px,
+    repeating-linear-gradient(45deg,
+      rgba(255,255,255,0.08) 0 4px,
+      transparent 4px 10px);
+  pointer-events: none;
+}
+
+/* shine sweep */
+.pack::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(115deg,
+    transparent 40%,
+    rgba(255,255,255,0.35) 50%,
+    transparent 60%);
+  animation: shine 3s infinite;
+  pointer-events: none;
+}
+
+@keyframes shine {
+  from { transform: translateX(-60%); }
+  to   { transform: translateX(60%); }
+}
+.pack h1 {
+  font-family: "Cherry Bomb One", sans-serif;
+  font-weight: 400;
+}
+.hint {
+  margin: 0 0 12px;
+  font-family: "Cherry Bomb One", sans-serif;
+  font-size: 16px;
+  opacity: 0.8;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.3; }
+}
+
+/* ---------- layout ---------- */
+[hidden] { display: none !important; }
+
+* { box-sizing: border-box; }
+
+/* the pack was sized without border-box, so keep it that way */
+.pack { box-sizing: content-box; }
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* stops the page scrolling while pieces fly off screen */
+body.busy { overflow: hidden; }
+
+main {
+  position: relative;
+  z-index: 2;
+  padding: 16px 0;
+}
+
+.pack-area { position: relative; }
+.pack { user-select: none; -webkit-user-select: none; }
+
+:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+/* each of these is the only thing on screen, so a ring adds nothing */
+.pack:focus,
+.deck:focus,
+.message:focus { outline: none; }
+
+/* ---------- snow and final background ---------- */
+.snow,
+.final-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.snow { z-index: 1; }
+
+.final-background {
+  z-index: 0;
+  background: linear-gradient(#0b1d3a, #27497a);
+  opacity: 0;
+  transition: opacity 2.5s ease;
+}
+body.finale .final-background { opacity: 1; }
+
+/* ---------- security question ---------- */
+.gate {
+  width: min(320px, 88vw);
+  padding: 28px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  color: white;
+  background: #e20211;
+  border: 6px solid #ffd166;
+  border-radius: 16px;
+}
+.gate label {
+  font: 24px "Cherry Bomb One", sans-serif;
+}
+.gate input {
+  width: 100%;
+  padding: 12px;
+  font: 18px sans-serif; /* under 16px makes iPhones zoom in */
+  text-align: center;
+  border: 0;
+  border-radius: 10px;
+}
+.gate-error {
+  min-height: 1.3em;
+  margin: 0;
+  font-size: 15px;
+}
+
+.button {
+  padding: 12px 24px;
+  font: 18px "Cherry Bomb One", sans-serif;
+  color: #5c3b00;
+  background: #ffd166;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.button:hover { background: #ffdf94; }
+.button:disabled { opacity: 0.7; cursor: wait; }
+
+/* ---------- cards ---------- */
+.deck-area {
+  text-align: center;
+  color: white;
+}
+.deck-area .hint { margin: 40px 0 0; }
+
+.deck {
+  position: relative;
+  width: 292px;
+  height: 432px;
+  border-radius: 16px;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  color: #33261a;
+  background: #fff6dc;
+  border: 10px solid #ffd166;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none; /* a swipe moves the card, not the page */
+  /* --depth: 0 is the top card, 1 the one behind it, and so on */
+  transform-origin: bottom;
+  transform: translateY(calc(var(--depth) * 9px)) scale(calc(1 - var(--depth) * 0.035));
+  transition: transform 0.35s ease;
+}
+.card.dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font: 20px "Cherry Bomb One", sans-serif;
+}
+.card-header h2 {
+  margin: 0;
+  font: inherit;
+}
+.card-header span {
+  flex-shrink: 0;
+  color: #c4101c;
+  font-size: 16px;
+}
+
+.card-photo {
+  height: 190px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #6d5a3c;
+  background: #ecdcb0;
+  border: 4px solid #e0b040;
+  border-radius: 6px;
+}
+.card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.card-move {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+}
+.card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.card-wrapped {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: anywhere; /* long :OOOOO words wrap inside the card */
+}
+.card-number {
+  color: #c4101c;
+  font: 104px/1 "Cherry Bomb One", sans-serif;
+}
+.card .card-label {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1.3;
+}
+.card .card-subheading {
+  margin-top: 24px;
+  font-size: 15px;
+}
+.card .card-subheading:empty { display: none; }
+
+/* ---------- message ---------- */
+.message {
+  width: min(520px, 88vw);
+  text-align: center;
+  color: white;
+  font-size: 19px;
+  line-height: 1.6;
+  animation: fade-in 2s ease 0.6s both;
+}
+.message h2 {
+  margin: 0 0 12px;
+  font: 40px/1.2 "Cherry Bomb One", sans-serif;
+}
+/* single line breaks in the message are kept */
+.message-text { white-space: pre-line; }
+.signature {
+  margin-top: 32px;
+  padding-left: 12px; /* room for the swirls on the capitals */
+  text-align: left;
+  font: 44px/1.3 "Monsieur La Doulaise", cursive;
+}
+.signature p { margin: 0; }
+.signature-aside { font: 19px sans-serif; } /* same as the letter */
+.restart {
+  margin-top: 24px;
+  animation: fade-in 2.5s ease 4s both;
+}
+
+/* visibility keeps the button unclickable until it starts to appear */
+@keyframes fade-in {
+  from { opacity: 0; visibility: hidden; }
+  to   { opacity: 1; visibility: visible; }
+}

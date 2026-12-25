@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Merry Christmas Liddadadada!!!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="final-background" aria-hidden="true"></div>
+    <canvas class="snow" aria-hidden="true"></canvas>
+
+    <main>
+        <!-- 0. Security question -->
+        <form class="gate" autocomplete="off">
+            <label for="answer">When did we start dating?</label>
+            <input id="answer" type="text" placeholder="MM/DD/YYYY" aria-describedby="gate-error">
+            <button class="button" type="submit">Enter</button>
+            <p id="gate-error" class="gate-error" role="status"></p>
+        </form>
+
+        <!-- 1. Pack cover -->
+        <div class="pack-area" hidden>
+            <div class="pack" role="button" tabindex="0">
+            <h1>Merry Christmas Lydiaaaaaaaaaa <br>I luv youuuu
+            </h1>
+            <p class="hint">click to open</p>
+            </div>
+        </div>
+
+        <!-- 2. Cards (their content lives in private/content.py) -->
+        <div class="deck-area" hidden>
+            <div class="deck" role="group" tabindex="0" aria-label="Cards. Press the up arrow for the next one."></div>
+            <p class="hint">swipe up</p>
+        </div>
+
+        <!-- 3 + 4. Message and restart button -->
+        <section class="message" tabindex="-1" hidden>
+            <!-- filled in from private/content.py after the password -->
+            <h2></h2>
+            <div class="message-text"></div>
+            <div class="signature"></div>
+            <button class="button restart" type="button">Open again</button>
+        </section>
+    </main>
+
+    <script src="locked.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
